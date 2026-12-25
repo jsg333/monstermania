@@ -88,7 +88,7 @@ Open questions are tracked under **Still to decide** at the bottom of the design
 
 ## Memory
 
-`MEMORY.md` is the shared state file — either agent reads it at session start and picks up where the other stopped. Writes are user-triggered only ("remember this", "log this", "save this"), entries are persistent, and a contradiction gets flagged rather than silently overwritten.
+`MEMORY.md` is the shared state file — either agent reads it at session start and picks up where the other stopped. Assistants save lasting facts themselves and say so; entries are persistent, and a contradiction gets flagged rather than silently overwritten.
 
 ## Where this repo lives (2026-09-27)
 
@@ -98,6 +98,8 @@ The working clone is `~/Projects/monstermania`, outside iCloud Drive. Keep it ou
 
 Applies to every assistant (Claude, Codex, or anything else) working in this folder.
 
-- **Start:** read `HANDOFF.md` in this folder before doing anything else.
-- **End:** rewrite `HANDOFF.md` so the next assistant can continue cold — overwrite it, don't append; keep it under ~40 lines. In a git repo, commit it with the work.
-- `MEMORY.md` (if present) holds only what Jeff explicitly asked to remember. It is not the handoff.
+- **Start:** read `HANDOFF.md` and `MEMORY.md` (if present) in this folder before doing anything else.
+- **End:** update `HANDOFF.md` so the next assistant can continue cold. Open work only, 6,000 characters maximum. Give each item its status, next step, who it's waiting on, date, and a link to the detail. Commit it with the work.
+- **Lose nothing:** git history is the log, so commit the old version before trimming. If the handoff is over the limit, move finished detail into the docs folder and link to it.
+- **Other sessions may be open:** re-read `HANDOFF.md` right before saving, and change only your own items.
+- **Lasting facts:** save them to `MEMORY.md` and say so in one line. Ask first if a fact conflicts with an existing entry or gives standing permission for something.
